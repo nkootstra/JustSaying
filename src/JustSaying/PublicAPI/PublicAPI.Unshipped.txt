@@ -1,4 +1,8 @@
+JustSaying.Fluent.IPublicationBuilder<T>
+JustSaying.Fluent.IPublicationBuilder<T>.Configure(JustSaying.JustSayingBus bus, JustSaying.AwsTools.IAwsClientFactoryProxy proxy, Microsoft.Extensions.Logging.ILoggerFactory loggerFactory, JustSaying.Fluent.IServiceResolver serviceResolver) -> void
+JustSaying.Fluent.PublicationsBuilder.WithCustomPublication(JustSaying.Fluent.IPublicationBuilder<JustSaying.Models.Message> publicationBuilder) -> JustSaying.Fluent.PublicationsBuilder
 JustSaying.Fluent.PublicationsBuilder.WithPublishMiddleware<TMiddleware>() -> JustSaying.Fluent.PublicationsBuilder
+JustSaying.Fluent.SubscriptionsBuilder.WithCustomSubscription(JustSaying.Fluent.ISubscriptionBuilder<JustSaying.Models.Message> subscriptionBuilder) -> JustSaying.Fluent.SubscriptionsBuilder
 JustSaying.Messaging.Middleware.PublishContext
 JustSaying.Messaging.Middleware.PublishContext.Message.get -> JustSaying.Models.Message
 JustSaying.Messaging.Middleware.PublishContext.Messages.get -> System.Collections.Generic.IReadOnlyCollection<JustSaying.Models.Message>

@@ -32,6 +32,23 @@ public sealed class PublicationsBuilder
     private readonly List<Func<IServiceResolver, MiddlewareBase<PublishContext, bool>>> _publishMiddlewareFactories = [];
 
     /// <summary>
+    /// Adds a custom publication builder.
+    /// </summary>
+    /// <param name="publicationBuilder">The publication builder to add.</param>
+    /// <returns>The current <see cref="PublicationsBuilder"/>.</returns>
+    /// <exception cref="ArgumentNullException">
+    /// <paramref name="publicationBuilder"/> is <see langword="null"/>.
+    /// </exception>
+    public PublicationsBuilder WithCustomPublication(IPublicationBuilder<Message> publicationBuilder)
+    {
+        if (publicationBuilder == null) throw new ArgumentNullException(nameof(publicationBuilder));
+
+        Publications.Add(publicationBuilder);
+
+        return this;
+    }
+
+    /// <summary>
     /// Configures a publisher for a queue.
     /// </summary>
     /// <typeparam name="T">The type of the message to publish.</typeparam>

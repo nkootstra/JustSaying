@@ -4,6 +4,7 @@ using JustSaying.Messaging.Channels.Receive;
 using JustSaying.Messaging.MessageSerialization;
 using JustSaying.Messaging.Middleware;
 using JustSaying.Messaging.Monitoring;
+using JustSaying.Models;
 using JustSaying.UnitTests.Messaging.Channels.Fakes;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Logging;
@@ -13,6 +14,29 @@ namespace JustSaying.UnitTests.Fluent;
 
 public class PublicationsBuilderTests
 {
+    [Test]
+    public void WithCustomPublication_ConfigureConfiguresCustomPublication()
+    {
+        var bus = new JustSaying.JustSayingBus(
+            Substitute.For<IMessagingConfig>(),
+            new NewtonsoftSerializationFactory(),
+            new MessageReceivePauseSignal(),
+            Substitute.For<ILoggerFactory>(),
+            Substitute.For<IMessageMonitor>());
+
+        var resolver = Substitute.For<IServiceResolver>();
+        var proxy = Substitute.For<IAwsClientFactoryProxy>();
+        var loggerFactory = Substitute.For<ILoggerFactory>();
+        var publicationBuilder = Substitute.For<IPublicationBuilder<Message>>();
+        var publicationsBuilder = new PublicationsBuilder(new MessagingBusBuilder());
+
+        publicationsBuilder.WithCustomPublication(publicationBuilder);
+
+        publicationsBuilder.Configure(bus, proxy, loggerFactory, resolver);
+
+        publicationBuilder.Received(1).Configure(bus, proxy, loggerFactory, resolver);
+    }
+
     [Test]
     public void WithPublishMiddleware_ConfigureSetsGlobalMiddlewareOnBus()
     {

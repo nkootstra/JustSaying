@@ -33,6 +33,23 @@ public sealed class SubscriptionsBuilder
     /// </summary>
     private List<ISubscriptionBuilder<Message>> Subscriptions { get; } = [];
 
+    /// <summary>
+    /// Adds a custom subscription builder.
+    /// </summary>
+    /// <param name="subscriptionBuilder">The subscription builder to add.</param>
+    /// <returns>The current <see cref="SubscriptionsBuilder"/>.</returns>
+    /// <exception cref="ArgumentNullException">
+    /// <paramref name="subscriptionBuilder"/> is <see langword="null"/>.
+    /// </exception>
+    public SubscriptionsBuilder WithCustomSubscription(ISubscriptionBuilder<Message> subscriptionBuilder)
+    {
+        if (subscriptionBuilder == null) throw new ArgumentNullException(nameof(subscriptionBuilder));
+
+        Subscriptions.Add(subscriptionBuilder);
+
+        return this;
+    }
+
     private Dictionary<string, SubscriptionGroupConfigBuilder> SubscriptionGroupSettings { get; } = new();
 
     /// <summary>
